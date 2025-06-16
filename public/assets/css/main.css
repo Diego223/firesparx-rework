@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Public Sans', sans-serif;
+  --breakpoint-3xl: 1920px;
+
+  /* Colores de éxito existentes */
+  --color-success-50: #EFFDF5;
+  --color-success-100: #D9FBE8;
+  --color-success-200: #B3F5D1;
+  --color-success-300: #75EDAE;
+  --color-success-400: #00DC82;
+  --color-success-500: #00C16A;
+  --color-success-600: #00A155;
+  --color-success-700: #007F45;
+  --color-success-800: #016538;
+  --color-success-900: #0A5331;
+  --color-success-950: #052E16;
+
+  /* Colores del icono - Gradient Tech */
+  --color-tech-50: #F0FDFF;
+  --color-tech-100: #E0F8FF;
+  --color-tech-200: #BAE6FD;
+  --color-tech-300: #7DD3FC;
+  --color-tech-400: #38BDF8;
+  --color-tech-500: #06B6D4; /* Cyan principal */
+  --color-tech-600: #0891B2;
+  --color-tech-700: #0E7490;
+  --color-tech-800: #155E75;
+  --color-tech-900: #164E63;
+
+  --color-electric-50: #F8FAFF;
+  --color-electric-100: #EEF2FF;
+  --color-electric-200: #E0E7FF;
+  --color-electric-300: #C7D2FE;
+  --color-electric-400: #A5B4FC;
+  --color-electric-500: #3B82F6; /* Blue principal */
+  --color-electric-600: #2563EB;
+  --color-electric-700: #1D4ED8;
+  --color-electric-800: #1E40AF;
+  --color-electric-900: #1E3A8A;
+
+  --color-mystic-50: #FAF5FF;
+  --color-mystic-100: #F3E8FF;
+  --color-mystic-200: #E9D5FF;
+  --color-mystic-300: #D8B4FE;
+  --color-mystic-400: #C084FC;
+  --color-mystic-500: #8B5CF6; /* Purple principal */
+  --color-mystic-600: #7C3AED;
+  --color-mystic-700: #6D28D9;
+  --color-mystic-800: #5B21B6;
+  --color-mystic-900: #4C1D95;
+
+  --color-energy-50: #FDF2F8;
+  --color-energy-100: #FCE7F3;
+  --color-energy-200: #FBCFE8;
+  --color-energy-300: #F9A8D4;
+  --color-energy-400: #F472B6;
+  --color-energy-500: #EC4899; /* Pink principal */
+  --color-energy-600: #DB2777;
+  --color-energy-700: #BE185D;
+  --color-energy-800: #9D174D;
+  --color-energy-900: #831843;
+
+  /* Fondos temáticos basados en el icono */
+  --color-bg-light-primary: #FAFCFF;
+  --color-bg-light-secondary: #F1F8FF;
+  --color-bg-light-accent: #E6F3FF;
+
+  --color-bg-dark-primary: #0A0E1A;
+  --color-bg-dark-secondary: #111827;
+  --color-bg-dark-accent: #1F2937;
+}
+
+/* Fondos dinámicos según el tema */
+.bg-app-primary {
+  background-color: var(--color-bg-light-primary);
+}
+
+.dark .bg-app-primary {
+  background-color: var(--color-bg-dark-primary);
+}
+
+.bg-app-secondary {
+  background-color: var(--color-bg-light-secondary);
+}
+
+.dark .bg-app-secondary {
+  background-color: var(--color-bg-dark-secondary);
+}
+
+.bg-app-accent {
+  background-color: var(--color-bg-light-accent);
+}
+
+.dark .bg-app-accent {
+  background-color: var(--color-bg-dark-accent);
+}
+
+/* Gradient del icono para usar en cualquier parte */
+.bg-icon-gradient {
+  background: linear-gradient(135deg, 
+    var(--color-tech-500) 0%, 
+    var(--color-electric-500) 25%, 
+    var(--color-mystic-500) 75%, 
+    var(--color-energy-500) 100%);
+}
+
+.text-icon-gradient {
+  background: linear-gradient(135deg, 
+    var(--color-tech-500) 0%, 
+    var(--color-electric-500) 25%, 
+    var(--color-mystic-500) 75%, 
+    var(--color-energy-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Transición suave para cambio de tema */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

@@ -21,5 +21,17 @@ export default defineNuxtConfig({
   },
   colorMode: {
     classSuffix: ''
+  },
+  runtimeConfig: {
+    // Variables privadas (solo disponibles en el servidor)
+    // apiSecret: process.env.NUXT_API_SECRET,
+    
+    // Variables públicas (expuestas al cliente)
+    public: {
+      emailjsServiceId: process.env.NUXT_EMAILJS_SERVICE_ID,
+      emailjsTemplateId: process.env.NUXT_EMAILJS_TEMPLATE_ID,
+      emailjsPublicKey: process.env.NUXT_EMAILJS_PUBLIC_KEY,
+      contactEmail: process.env.NUXT_CONTACT_EMAIL || 'diegocrespo34@gmail.com'
+    }
   }
 })

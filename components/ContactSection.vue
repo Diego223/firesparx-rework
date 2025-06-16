@@ -34,10 +34,10 @@
               <div>
                 <h4 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t.contact.email.title }}</h4>
                 <a 
-                  href="mailto:diegocrespo34@gmail.com"
+                  :href="`mailto:${contactEmail}`"
                   class="text-electric-600 dark:text-electric-400 hover:text-electric-700 dark:hover:text-electric-300 transition-colors"
                 >
-                  diegocrespo34@gmail.com
+                  {{ contactEmail }}
                 </a>
               </div>
             </div>
@@ -198,22 +198,21 @@
                 ></textarea>
               </div>
 
-              <div class="w-full flex justify-center ">
-              <UButton
-                type="submit"
-                size="lg"
-                :disabled="isSubmitting"
-                class="bg-gradient-to-r from-electric-600 to-mystic-600 hover:from-electric-700 hover:to-mystic-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <UIcon 
-                  :name="isSubmitting ? 'i-heroicons-arrow-path' : 'i-heroicons-paper-airplane'" 
-                  class="w-5 h-5 mr-2" 
-                  :class="{ 'animate-spin': isSubmitting }"
-                />
-                {{ isSubmitting ? t.form.sending : t.form.send }}
-              </UButton>
+              <div class="w-full flex justify-center">
+                <UButton
+                  type="submit"
+                  size="lg"
+                  :disabled="isSubmitting"
+                  class="bg-gradient-to-r from-electric-600 to-mystic-600 hover:from-electric-700 hover:to-mystic-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <UIcon 
+                    :name="isSubmitting ? 'i-heroicons-arrow-path' : 'i-heroicons-paper-airplane'" 
+                    class="w-5 h-5 mr-2" 
+                    :class="{ 'animate-spin': isSubmitting }"
+                  />
+                  {{ isSubmitting ? t.form.sending : t.form.send }}
+                </UButton>
               </div>
-
             </form>
           </div>
         </div>
@@ -234,18 +233,23 @@ const props = withDefaults(defineProps<Props>(), {
   lang: 'es'
 })
 
-// Configuración de EmailJS - CON TUS IDs REALES
-const EMAILJS_CONFIG = {
-  SERVICE_ID: 'service_r36huax',        // ✅ Gmail service
-  TEMPLATE_ID: 'template_r11xd4w',      // ✅ Contact Us template
-  PUBLIC_KEY: 'UVN3t2cY8fPuSsUlm'      // ✅ Tu public key
-}
+// Configuración usando variables de entorno
+const config = useRuntimeConfig()
 
 // Estados reactivos
 const isVisible = ref(false)
 const isSubmitting = ref(false)
 const showSuccess = ref(false)
 const showError = ref(false)
+
+// Variables de configuración desde el entorno
+const emailjsConfig = {
+  serviceId: config.public.emailjsServiceId,
+  templateId: config.public.emailjsTemplateId,
+  publicKey: config.public.emailjsPublicKey
+}
+
+const contactEmail = config.public.contactEmail
 
 // Formulario
 const form = reactive({
@@ -330,6 +334,14 @@ const t = computed(() => translations[props.lang as keyof typeof translations] |
 
 // Función para enviar email usando EmailJS
 const sendEmail = async () => {
+  // Verificar que las variables de entorno estén configuradas
+  if (!emailjsConfig.serviceId || !emailjsConfig.templateId || !emailjsConfig.publicKey) {
+    console.error('EmailJS configuration is missing. Please check your environment variables.')
+    showError.value = true
+    setTimeout(() => showError.value = false, 5000)
+    return
+  }
+
   isSubmitting.value = true
   showSuccess.value = false
   showError.value = false
@@ -343,18 +355,18 @@ const sendEmail = async () => {
       from_email: form.email,
       subject: form.subject,
       message: form.message,
-      to_email: 'diegocrespo34@gmail.com',
+      to_email: contactEmail,
       reply_to: form.email
     }
 
-    console.log('Parámetros:', templateParams)
+    console.log('Enviando con configuración segura...')
 
-    // Enviar email usando la función directa (más confiable)
+    // Enviar email usando las variables de entorno
     const response = await emailjs.send(
-      EMAILJS_CONFIG.SERVICE_ID,
-      EMAILJS_CONFIG.TEMPLATE_ID,
+      emailjsConfig.serviceId,
+      emailjsConfig.templateId,
       templateParams,
-      EMAILJS_CONFIG.PUBLIC_KEY
+      emailjsConfig.publicKey
     )
 
     console.log('Email enviado exitosamente:', response)
@@ -373,7 +385,7 @@ const sendEmail = async () => {
     
   } catch (error) {
     console.error('Error detallado:', error)
-    showError.value = tru
+    showError.value = true
     
     // Ocultar mensaje de error después de 5 segundos
     setTimeout(() => {

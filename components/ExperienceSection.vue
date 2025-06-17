@@ -1,6 +1,74 @@
 <template>
-  <section id="experience" class="min-h-screen py-20 bg-app-accent">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="experience" class="min-h-screen py-20 bg-app-accent relative overflow-hidden">
+    <!-- Parallax Geometric Background -->
+    <div class="absolute inset-0 pointer-events-none">
+      <!-- Floating Geometric Shapes -->
+      <div class="absolute w-32 h-32 opacity-10 dark:opacity-5" 
+           :style="{ transform: `translateY(${parallaxOffset * 0.3}px) rotate(${parallaxOffset * 0.1}deg)` }"
+           style="top: 10%; left: 5%;">
+        <div class="w-full h-full bg-gradient-to-br from-electric-400 to-mystic-500 rounded-3xl transform rotate-12"></div>
+      </div>
+      
+      <div class="absolute w-24 h-24 opacity-15 dark:opacity-8" 
+           :style="{ transform: `translateY(${parallaxOffset * -0.2}px) rotate(${-parallaxOffset * 0.05}deg)` }"
+           style="top: 20%; right: 8%;">
+        <div class="w-full h-full bg-gradient-to-tr from-energy-400 to-electric-500 clip-triangle"></div>
+      </div>
+      
+      <div class="absolute w-40 h-40 opacity-8 dark:opacity-4" 
+           :style="{ transform: `translateY(${parallaxOffset * 0.4}px) rotate(${parallaxOffset * 0.08}deg)` }"
+           style="top: 35%; left: 85%;">
+        <div class="w-full h-full bg-gradient-to-bl from-mystic-400 to-energy-500 rounded-full"></div>
+      </div>
+      
+      <div class="absolute w-28 h-28 opacity-12 dark:opacity-6" 
+           :style="{ transform: `translateY(${parallaxOffset * -0.25}px) rotate(${parallaxOffset * 0.12}deg)` }"
+           style="top: 50%; left: 3%;">
+        <div class="w-full h-full bg-gradient-to-tr from-electric-500 to-mystic-400 clip-hexagon"></div>
+      </div>
+      
+      <div class="absolute w-36 h-36 opacity-10 dark:opacity-5" 
+           :style="{ transform: `translateY(${parallaxOffset * 0.35}px) rotate(${-parallaxOffset * 0.06}deg)` }"
+           style="top: 65%; right: 12%;">
+        <div class="w-full h-full bg-gradient-to-bl from-energy-400 to-electric-600 transform rotate-45 rounded-2xl"></div>
+      </div>
+      
+      <div class="absolute w-20 h-20 opacity-20 dark:opacity-10" 
+           :style="{ transform: `translateY(${parallaxOffset * -0.15}px) rotate(${parallaxOffset * 0.15}deg)` }"
+           style="top: 75%; left: 15%;">
+        <div class="w-full h-full bg-gradient-to-r from-mystic-500 to-energy-500 clip-diamond"></div>
+      </div>
+      
+      <div class="absolute w-44 h-44 opacity-6 dark:opacity-3" 
+           :style="{ transform: `translateY(${parallaxOffset * 0.45}px) rotate(${parallaxOffset * 0.04}deg)` }"
+           style="top: 80%; right: 5%;">
+        <div class="w-full h-full bg-gradient-to-tr from-electric-400 to-energy-500 rounded-full opacity-50"></div>
+      </div>
+      
+      <!-- Small floating dots -->
+      <div class="absolute w-3 h-3 bg-electric-500 rounded-full opacity-30 dark:opacity-15 animate-float"
+           :style="{ transform: `translateY(${parallaxOffset * -0.1}px)` }"
+           style="top: 15%; left: 25%;"></div>
+      
+      <div class="absolute w-2 h-2 bg-mystic-500 rounded-full opacity-40 dark:opacity-20 animate-float-delay"
+           :style="{ transform: `translateY(${parallaxOffset * 0.15}px)` }"
+           style="top: 30%; right: 30%;"></div>
+      
+      <div class="absolute w-4 h-4 bg-energy-500 rounded-full opacity-25 dark:opacity-12 animate-float"
+           :style="{ transform: `translateY(${parallaxOffset * -0.08}px)` }"
+           style="top: 60%; left: 70%;"></div>
+      
+      <div class="absolute w-2 h-2 bg-electric-600 rounded-full opacity-35 dark:opacity-18 animate-float-delay"
+           :style="{ transform: `translateY(${parallaxOffset * 0.12}px)` }"
+           style="top: 85%; left: 80%;"></div>
+      
+      <!-- Grid pattern overlay -->
+      <div class="absolute inset-0 opacity-5 dark:opacity-2"
+           :style="{ transform: `translateY(${parallaxOffset * 0.05}px)` }"
+           style="background-image: radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.3) 1px, transparent 0); background-size: 20px 20px;"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <!-- Section Title -->
       <div class="text-center mb-16">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
@@ -36,7 +104,7 @@
               class="w-full lg:w-5/12 group"
               :class="index % 2 === 0 ? 'lg:mr-auto lg:pr-8' : 'lg:ml-auto lg:pl-8'"
             >
-              <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 p-6 transform group-hover:scale-105 relative">
+              <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 p-6 transform group-hover:scale-105 relative border border-white/20 dark:border-gray-700/20">
                 <!-- Status Badge -->
                 <div class="absolute -top-3 -right-3">
                   <span 
@@ -122,7 +190,7 @@
 
                 <!-- Arrow for desktop -->
                 <div 
-                  class="absolute top-8 w-4 h-4 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 transform rotate-45 hidden lg:block"
+                  class="absolute top-8 w-4 h-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-700 transform rotate-45 hidden lg:block"
                   :class="index % 2 === 0 ? '-right-2' : '-left-2'"
                 ></div>
               </div>
@@ -132,7 +200,7 @@
       </div>
 
       <!-- Education Section -->
-      <div class="mt-20 bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+      <div class="mt-20 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 dark:border-gray-700/20">
         <h3 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
           {{ t.education.title }}
         </h3>
@@ -226,8 +294,9 @@ const props = withDefaults(defineProps<Props>(), {
   lang: 'es'
 })
 
-// Estado para animaciones
+// Estado para animaciones y parallax
 const isVisible = ref(false)
+const parallaxOffset = ref(0)
 
 // Datos de experiencia laboral con traducciones
 const experiencesData = {
@@ -485,8 +554,27 @@ const scrollToSection = (sectionId: string) => {
   }
 }
 
+// Efecto parallax
+const handleScroll = () => {
+  const scrolled = window.pageYOffset
+  const experienceSection = document.getElementById('experience')
+  if (experienceSection) {
+    const rect = experienceSection.getBoundingClientRect()
+    const sectionTop = window.pageYOffset + rect.top
+    const sectionHeight = rect.height
+    
+    // Calcular el offset basado en la posición de scroll relativa a la sección
+    if (scrolled > sectionTop - window.innerHeight && scrolled < sectionTop + sectionHeight) {
+      parallaxOffset.value = (scrolled - sectionTop + window.innerHeight) * 0.5
+    }
+  }
+}
+
 // Intersection Observer para activar animaciones
 onMounted(() => {
+  // Agregar listener para el efecto parallax
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -506,6 +594,7 @@ onMounted(() => {
   }
 
   onUnmounted(() => {
+    window.removeEventListener('scroll', handleScroll)
     observer.disconnect()
   })
 })
@@ -525,5 +614,59 @@ onMounted(() => {
 
 .animate-fade-in-up {
   animation: fade-in-up 0.6s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-delay {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float-delay 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Custom clip paths for geometric shapes */
+.clip-triangle {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.clip-hexagon {
+  clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+}
+
+.clip-diamond {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* Glassmorphism effect for cards */
+.bg-white\/80 {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.dark .dark\:bg-gray-800\/80 {
+  background-color: rgba(31, 41, 55, 0.8);
+}
+
+/* Enhanced backdrop blur */
+.backdrop-blur-sm {
+  backdrop-filter: blur(8px);
 }
 </style>

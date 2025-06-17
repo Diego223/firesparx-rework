@@ -13,9 +13,9 @@
         <!-- Left side - Photo and info -->
         <div class="space-y-8">
           <!-- Profile Image -->
-          <div class="relative mx-auto lg:mx-0 w-80 h-80">
-            <div class="absolute inset-0 bg-gradient-to-br from-electric-600 to-mystic-600 rounded-2xl transform rotate-6"></div>
-            <div class="relative bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl">
+          <div class="relative mx-auto lg:mx-0 w-80 h-80 group">
+            <div class="absolute inset-0 bg-gradient-to-br from-electric-600 to-mystic-600 rounded-2xl transform rotate-6 transition-transform duration-300 group-hover:rotate-8"></div>
+            <div class="relative bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl transition-all duration-300 group-hover:shadow-2xl">
               <img 
                 src="~/public/assets/selfie2.jpg" 
                 alt="Diego Crespo"
@@ -26,11 +26,11 @@
 
           <!-- Quick Stats -->
           <div class="grid grid-cols-2 gap-6">
-            <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+            <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
               <div class="text-2xl font-bold text-electric-600 dark:text-electric-400">{{ t.stats.experience }}</div>
               <div class="text-sm text-gray-600 dark:text-gray-400">{{ t.stats.experienceLabel }}</div>
             </div>
-            <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+            <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
               <div class="text-2xl font-bold text-mystic-600 dark:text-mystic-400">{{ t.stats.projects }}</div>
               <div class="text-sm text-gray-600 dark:text-gray-400">{{ t.stats.projectsLabel }}</div>
             </div>
@@ -61,7 +61,7 @@
               <div 
                 v-for="skill in t.skillsList" 
                 :key="skill"
-                class="flex items-center space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm"
+                class="flex items-center space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1"
               >
                 <div class="w-2 h-2 bg-electric-600 rounded-full"></div>
                 <span class="text-gray-700 dark:text-gray-300">{{ skill }}</span>
@@ -73,7 +73,7 @@
           <div class="flex flex-col sm:flex-row gap-4 pt-6">
             <UButton 
               size="lg"
-              class="bg-electric-600 hover:bg-electric-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+              class="bg-electric-600 hover:bg-electric-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
               @click="downloadCV"
               :disabled="isDownloading"
             >
@@ -88,12 +88,34 @@
             <UButton 
               variant="outline"
               size="lg"
-              class="border-mystic-600 text-mystic-600 hover:bg-mystic-600 hover:text-white dark:border-mystic-400 dark:text-mystic-400 dark:hover:bg-mystic-500 transition-all duration-300"
+              class="border-mystic-600 text-mystic-600 hover:bg-mystic-600 hover:text-white dark:border-mystic-400 dark:text-mystic-400 dark:hover:bg-mystic-500 transition-all duration-300 transform hover:-translate-y-1"
               @click="scrollToSection('contact')"
             >
               <UIcon name="i-heroicons-chat-bubble-left-right" class="w-5 h-5 mr-2" />
               {{ t.letsTalk }}
             </UButton>
+          </div>
+        </div>
+      </div>
+
+      <!-- Philosophy Card -->
+      <div class="mt-20">
+        <div class="bg-gradient-to-r from-electric-600 to-mystic-600 rounded-2xl p-8 shadow-lg text-white text-center relative overflow-hidden transition-all duration-300 hover:shadow-xl">
+          <!-- Background decoration -->
+          <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/10 rounded-full"></div>
+          <div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-white/5 rounded-full"></div>
+          
+          <div class="relative z-10">
+            <UIcon name="i-heroicons-light-bulb" class="w-12 h-12 mx-auto mb-4 text-white/90 animate-pulse" />
+            <h3 class="text-2xl font-bold mb-6">{{ t.philosophy.title }}</h3>
+            
+            <blockquote class="text-lg md:text-xl font-medium italic mb-4 leading-relaxed">
+              "{{ t.philosophy.quote }}"
+            </blockquote>
+            
+            <p class="text-white/90 text-sm">
+              {{ t.philosophy.attribution }}
+            </p>
           </div>
         </div>
       </div>
@@ -108,10 +130,19 @@
           <div 
             v-for="(value, index) in t.values" 
             :key="index"
-            class="text-center p-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:scale-105"
+            class="text-center p-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg"
           >
             <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-electric-600 to-mystic-600 rounded-full flex items-center justify-center">
-              <UIcon :name="value.icon" class="w-8 h-8 text-white" />
+              <UIcon 
+                :name="value.icon" 
+                class="w-8 h-8 text-white"
+                :class="{
+                  'animate-pulse': index === 0,
+                  'animate-bounce': index === 1,
+                  'animate-spin': index === 2
+                }"
+                :style="index === 2 ? 'animation-duration: 3s;' : ''"
+              />
             </div>
             <h4 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
               {{ value.title }}
@@ -142,7 +173,7 @@ const props = withDefaults(defineProps<Props>(), {
 // Estado para el loading de descarga
 const isDownloading = ref(false)
 
-// Traducciones de la sección About
+// Traducciones de la sección About con Philosophy mejorada
 const translations = {
   es: {
     title: 'Sobre Mí',
@@ -169,6 +200,11 @@ const translations = {
     downloadCV: 'Descargar CV',
     downloading: 'Descargando...',
     letsTalk: 'Hablemos',
+    philosophy: {
+      title: 'Mi Filosofía de Desarrollo',
+      quote: 'La planificación meticulosa es el fundamento de una implementación exitosa',
+      attribution: '— Principio de arquitectura de software'
+    },
     valuesTitle: 'Mis Principios',
     values: [
       {
@@ -213,6 +249,11 @@ const translations = {
     downloadCV: 'Download CV',
     downloading: 'Downloading...',
     letsTalk: 'Let\'s Talk',
+    philosophy: {
+      title: 'My Development Philosophy',
+      quote: 'Meticulous planning is the foundation of successful implementation',
+      attribution: '— Software architecture principle'
+    },
     valuesTitle: 'My Principles',
     values: [
       {

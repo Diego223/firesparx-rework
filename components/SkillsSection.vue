@@ -1,211 +1,200 @@
 <template>
-  <section id="skills" class="min-h-screen py-20 bg-app-accent">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Title -->
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+  <section id="skills" class="min-h-screen py-20 bg-app-accent relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <h2 class="text-center text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
           {{ t.title }}
         </h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-electric-600 to-mystic-600 mx-auto rounded-full mb-6"></div>
-        <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        <div class="text-center mb-16">
+        <h1 class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
+           :class="isVisible ? 'animate-fade-in-up delay-300' : 'opacity-0'">
           {{ t.subtitle }}
-        </p>
+        </h1>
       </div>
 
-      <!-- Skills Categories -->
-      <div class="space-y-16">
+      <!-- Skills Categories con cards uniformes -->
+      <div class="space-y-24">
         <!-- Frontend Skills -->
-        <div class="space-y-8">
-          <h3 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8 flex items-center justify-center">
-            <UIcon name="i-heroicons-computer-desktop" class="w-8 h-8 mr-3 text-electric-600" />
-            {{ t.categories.frontend.title }}
-          </h3>
+        <div class="skills-category">
+          <div class="category-header" :class="isVisible ? 'animate-slide-in-left' : 'opacity-0 -translate-x-10'">
+            <div class="category-icon-container">
+              <UIcon name="i-heroicons-computer-desktop" class="category-icon text-electric-600" />
+            </div>
+            <h3 class="category-title">{{ t.categories.frontend.title }}</h3>
+            <div class="category-decoration"></div>
+          </div>
           
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div class="skills-grid-uniform">
             <div 
               v-for="(skill, index) in t.categories.frontend.skills" 
               :key="skill.name"
-              class="group relative bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:scale-105"
-              :style="{ animationDelay: `${index * 0.1}s` }"
-              :class="isVisible ? 'animate-fade-in-up' : 'opacity-0'"
+              class="skill-item-uniform frontend"
+              :style="{ animationDelay: `${index * 0.05}s` }"
+              :class="isVisible ? 'animate-skill-float' : 'opacity-0 scale-50'"
+              @mouseenter="playHoverSound"
             >
-              <!-- Logo/Icon -->
-              <div class="flex flex-col items-center space-y-4">
-                <div class="w-16 h-16 rounded-lg bg-white dark:bg-gray-100 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 p-2 relative overflow-hidden">
+              <div class="skill-inner-uniform">
+                <div class="skill-logo-wrapper-uniform">
                   <img 
                     :src="skill.logo" 
                     :alt="`${skill.name} logo`"
-                    class="w-full h-full object-contain transition-opacity duration-300"
+                    class="skill-logo-uniform"
                     @error="(e) => handleImageError(e, skill.name)"
                     @load="handleImageLoad"
                   />
-                  <!-- Fallback con iniciales -->
-                  <div 
-                    class="absolute inset-0 bg-gradient-to-br from-electric-500 to-electric-600 flex items-center justify-center text-white text-sm font-bold rounded opacity-0 transition-opacity duration-300"
-                    :data-fallback="getInitials(skill.name)"
-                  >
+                  <div class="skill-fallback-uniform frontend-fallback">
                     {{ getInitials(skill.name) }}
                   </div>
                 </div>
-                
-                <!-- Skill Name -->
-                <h4 class="text-lg font-semibold text-gray-900 dark:text-white text-center">
-                  {{ skill.name }}
-                </h4>
+                <span class="skill-name-uniform">{{ skill.name }}</span>
+                <div class="skill-hover-effect-uniform frontend-hover"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Backend Skills -->
-        <div class="space-y-8">
-          <h3 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8 flex items-center justify-center">
-            <UIcon name="i-heroicons-server" class="w-8 h-8 mr-3 text-mystic-600" />
-            {{ t.categories.backend.title }}
-          </h3>
+        <div class="skills-category">
+          <div class="category-header" :class="isVisible ? 'animate-slide-in-right' : 'opacity-0 translate-x-10'">
+            <div class="category-decoration right"></div>
+            <h3 class="category-title">{{ t.categories.backend.title }}</h3>
+            <div class="category-icon-container">
+              <UIcon name="i-heroicons-server" class="category-icon text-mystic-600" />
+            </div>
+          </div>
           
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div class="skills-grid-uniform">
             <div 
               v-for="(skill, index) in t.categories.backend.skills" 
               :key="skill.name"
-              class="group relative bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:scale-105"
-              :style="{ animationDelay: `${(index + 4) * 0.1}s` }"
-              :class="isVisible ? 'animate-fade-in-up' : 'opacity-0'"
+              class="skill-item-uniform backend"
+              :style="{ animationDelay: `${(index + 4) * 0.05}s` }"
+              :class="isVisible ? 'animate-skill-float' : 'opacity-0 scale-50'"
+              @mouseenter="playHoverSound"
             >
-              <div class="flex flex-col items-center space-y-4">
-                <div class="w-16 h-16 rounded-lg bg-white dark:bg-gray-100 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 p-2 relative overflow-hidden">
+              <div class="skill-inner-uniform">
+                <div class="skill-logo-wrapper-uniform">
                   <img 
                     :src="skill.logo" 
                     :alt="`${skill.name} logo`"
-                    class="w-full h-full object-contain transition-opacity duration-300"
+                    class="skill-logo-uniform"
                     @error="(e) => handleImageError(e, skill.name)"
                     @load="handleImageLoad"
                   />
-                  <!-- Fallback con iniciales -->
-                  <div 
-                    class="absolute inset-0 bg-gradient-to-br from-mystic-500 to-mystic-600 flex items-center justify-center text-white text-sm font-bold rounded opacity-0 transition-opacity duration-300"
-                    :data-fallback="getInitials(skill.name)"
-                  >
+                  <div class="skill-fallback-uniform backend-fallback">
                     {{ getInitials(skill.name) }}
                   </div>
                 </div>
-                
-                <h4 class="text-lg font-semibold text-gray-900 dark:text-white text-center">
-                  {{ skill.name }}
-                </h4>
+                <span class="skill-name-uniform">{{ skill.name }}</span>
+                <div class="skill-hover-effect-uniform backend-hover"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Tools & Technologies -->
-        <div class="space-y-8">
-          <h3 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8 flex items-center justify-center">
-            <UIcon name="i-heroicons-wrench-screwdriver" class="w-8 h-8 mr-3 text-energy-600" />
-            {{ t.categories.tools.title }}
-          </h3>
+        <div class="tools-section">
+          <div class="category-header centered" :class="isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-10'">
+            <div class="category-icon-container">
+              <UIcon name="i-heroicons-wrench-screwdriver" class="category-icon text-energy-600" />
+            </div>
+            <h3 class="category-title">{{ t.categories.tools.title }}</h3>
+          </div>
           
-          <!-- Tools Grid -->
-          <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <!-- Tools Grid usando el mismo estilo -->
+          <div class="skills-grid-uniform">
             <div 
               v-for="(tool, index) in t.categories.tools.items" 
               :key="tool.name"
-              class="group bg-white dark:bg-gray-800 rounded-lg p-4 shadow-md hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105 flex flex-col items-center justify-center space-y-2"
+              class="skill-item-uniform tools"
               :style="{ animationDelay: `${(index + 8) * 0.05}s` }"
-              :class="isVisible ? 'animate-fade-in-up' : 'opacity-0'"
+              :class="isVisible ? 'animate-skill-float' : 'opacity-0 scale-50'"
+              @mouseenter="playToolHover"
             >
-              <div class="w-8 h-8 flex items-center justify-center relative overflow-hidden">
-                <img 
-                  :src="tool.logo" 
-                  :alt="`${tool.name} logo`"
-                  class="w-full h-full object-contain transition-opacity duration-300"
-                  @error="(e) => handleImageError(e, tool.name)"
-                  @load="handleImageLoad"
-                />
-                <!-- Fallback con iniciales -->
-                <div 
-                  class="absolute inset-0 bg-gradient-to-br from-energy-500 to-energy-600 flex items-center justify-center text-white text-xs font-bold rounded opacity-0 transition-opacity duration-300"
-                  :data-fallback="getInitials(tool.name)"
-                >
-                  {{ getInitials(tool.name) }}
+              <div class="skill-inner-uniform">
+                <div class="skill-logo-wrapper-uniform">
+                  <img 
+                    :src="tool.logo" 
+                    :alt="`${tool.name} logo`"
+                    class="skill-logo-uniform"
+                    @error="(e) => handleImageError(e, tool.name)"
+                    @load="handleImageLoad"
+                  />
+                  <div class="skill-fallback-uniform tools-fallback">
+                    {{ getInitials(tool.name) }}
+                  </div>
                 </div>
+                <span class="skill-name-uniform">{{ tool.name }}</span>
+                <div class="skill-hover-effect-uniform tools-hover"></div>
               </div>
-              <span class="text-xs font-medium text-gray-700 dark:text-gray-300 text-center group-hover:text-energy-600 dark:group-hover:text-energy-400 transition-colors">
-                {{ tool.name }}
-              </span>
             </div>
           </div>
         </div>
 
-        <!-- Additional Skills -->
-        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-          <h3 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
-            {{ t.additionalSkills.title }}
-          </h3>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div 
-              v-for="(category, index) in t.additionalSkills.categories" 
-              :key="category.name"
-              class="space-y-4"
-              :style="{ animationDelay: `${(index + 12) * 0.2}s` }"
-              :class="isVisible ? 'animate-fade-in-up' : 'opacity-0'"
-            >
-              <div class="flex items-center space-x-3">
-                <UIcon :name="category.icon" class="w-6 h-6 text-electric-600" />
-                <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-                  {{ category.name }}
-                </h4>
+        <!-- Additional Skills mejorado -->
+        <div class="additional-skills-section" :class="isVisible ? 'animate-fade-in-up' : 'opacity-0'">
+          <div class="glass-container">
+            <div class="glass-header">
+              <h3 class="glass-title">{{ t.additionalSkills.title }}</h3>
+            </div>
+            
+            <div class="additional-skills-grid">
+              <div 
+                v-for="(category, index) in t.additionalSkills.categories" 
+                :key="category.name"
+                class="skill-category-card"
+                :style="{ animationDelay: `${(index + 12) * 0.2}s` }"
+                :class="isVisible ? 'animate-card-rise' : 'opacity-0 translate-y-8'"
+              >
+                <div class="category-card-inner">
+                  <div class="category-header-mini">
+                    <div class="mini-icon-wrapper">
+                      <UIcon :name="category.icon" class="mini-icon" />
+                    </div>
+                    <h4 class="category-name">{{ category.name }}</h4>
+                  </div>
+                  
+                  <div class="skills-list">
+                    <div 
+                      v-for="(skill, skillIndex) in category.skills" 
+                      :key="skill"
+                      class="skill-item"
+                      :style="{ animationDelay: `${(index * 4 + skillIndex) * 0.1}s` }"
+                    >
+                      <div class="skill-bullet"></div>
+                      <span class="skill-text">{{ skill }}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Call to Action mejorado -->
+        <div class="cta-section" :class="isVisible ? 'animate-cta-reveal' : 'opacity-0'">
+          <div class="cta-content">
+            <p class="cta-text">{{ t.cta.text }}</p>
+            
+            <div class="cta-button-wrapper">
+              <UButton 
+                size="lg"
+                class="cta-button"
+                @click="scrollToSection('projects')"
+                @mouseenter="playButtonHover"
+              >
+                <div class="button-content">
+                  <UIcon name="i-heroicons-eye" class="button-icon" />
+                  <span>{{ t.cta.button }}</span>
+                  <div class="button-shine"></div>
+                </div>
+              </UButton>
               
-              <div class="space-y-2">
-                <div 
-                  v-for="skill in category.skills" 
-                  :key="skill"
-                  class="flex items-center space-x-2"
-                >
-                  <div class="w-2 h-2 bg-electric-600 rounded-full"></div>
-                  <span class="text-gray-600 dark:text-gray-300">{{ skill }}</span>
-                </div>
+              <!-- Efectos de partículas en el botón -->
+              <div class="button-particles">
+                <div v-for="i in 6" :key="i" class="button-particle" :style="getButtonParticleStyle(i)"></div>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Philosophy Card -->
-        <div class="bg-gradient-to-r from-electric-600 to-mystic-600 rounded-2xl p-8 shadow-lg text-white text-center relative overflow-hidden">
-          <!-- Background decoration -->
-          <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/10 rounded-full"></div>
-          <div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-white/5 rounded-full"></div>
-          
-          <div class="relative z-10">
-            <UIcon name="i-heroicons-chat-bubble-left-right" class="w-12 h-12 mx-auto mb-4 text-white/90" />
-            <h3 class="text-2xl font-bold mb-6">{{ t.philosophy.title }}</h3>
-            
-            <blockquote class="text-lg md:text-xl font-medium italic mb-4 leading-relaxed">
-              "{{ t.philosophy.quote }}"
-            </blockquote>
-            
-            <p class="text-white/90 text-sm">
-              {{ t.philosophy.attribution }}
-            </p>
-          </div>
-        </div>
-
-        <!-- Call to Action -->
-        <div class="text-center mt-16">
-          <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
-            {{ t.cta.text }}
-          </p>
-          
-          <UButton 
-            size="lg"
-            class="bg-gradient-to-r from-electric-600 to-mystic-600 hover:from-electric-700 hover:to-mystic-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            @click="scrollToSection('projects')"
-          >
-            <UIcon name="i-heroicons-eye" class="w-5 h-5 mr-2" />
-            {{ t.cta.button }}
-          </UButton>
         </div>
       </div>
     </div>
@@ -213,7 +202,6 @@
 </template>
 
 <script setup lang="ts">
-// Props para recibir el idioma desde el componente padre
 interface Props {
   lang?: string
 }
@@ -222,10 +210,9 @@ const props = withDefaults(defineProps<Props>(), {
   lang: 'es'
 })
 
-// Estado para animaciones
 const isVisible = ref(false)
 
-// Traducciones de la sección Skills con logos actualizados
+// Traducciones (mantengo las mismas que tenías)
 const translations = {
   es: {
     title: 'Habilidades Técnicas',
@@ -275,7 +262,6 @@ const translations = {
           { name: 'Figma', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
           { name: 'Shopify', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg' },
           { name: 'Unity', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg' },
-          { name: 'Ethereum', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Ethereum-icon-purple.svg' },
           { name: 'Solidity', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-original.svg' },
           { name: 'Linux', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
           { name: 'AI/ML', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' }
@@ -306,11 +292,6 @@ const translations = {
           skills: ['UI/UX Design', 'SEO', 'Performance', 'Accessibility']
         }
       ]
-    },
-    philosophy: {
-      title: 'Mi Filosofía de Desarrollo',
-      quote: 'Mientras antes empieces a codear, más tarde terminarás',
-      attribution: '— Principio de planificación en desarrollo'
     },
     cta: {
       text: '¿Quieres ver estas habilidades en acción?',
@@ -365,7 +346,6 @@ const translations = {
           { name: 'Figma', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
           { name: 'Shopify', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg' },
           { name: 'Unity', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg' },
-          { name: 'Ethereum', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Ethereum-icon-purple.svg' },
           { name: 'Solidity', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-original.svg' },
           { name: 'Linux', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg' },
           { name: 'AI/ML', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' }
@@ -397,11 +377,6 @@ const translations = {
         }
       ]
     },
-    philosophy: {
-      title: 'My Development Philosophy',
-      quote: 'The sooner you start coding, the later you will finish',
-      attribution: '— Planning principle in development'
-    },
     cta: {
       text: 'Want to see these skills in action?',
       button: 'View My Projects'
@@ -409,19 +384,17 @@ const translations = {
   }
 }
 
-// Computed para obtener las traducciones según el idioma
 const t = computed(() => translations[props.lang as keyof typeof translations] || translations.es)
 
-// Función para obtener las iniciales de un nombre
+// Funciones de utilidad
 const getInitials = (name: string): string => {
   return name
-    .split(/[\s\.\-\/]/) // Divide por espacios, puntos, guiones o barras
+    .split(/[\s\.\-\/]/)
     .map(word => word.charAt(0).toUpperCase())
     .join('')
-    .slice(0, 2) // Máximo 2 caracteres
+    .slice(0, 2)
 }
 
-// Función para manejar la carga exitosa de imágenes
 const handleImageLoad = (event: Event) => {
   const img = event.target as HTMLImageElement
   const fallback = img.nextElementSibling as HTMLElement
@@ -430,25 +403,40 @@ const handleImageLoad = (event: Event) => {
   }
 }
 
-// Función mejorada para manejar errores de imágenes
 const handleImageError = (event: Event, skillName: string) => {
   const img = event.target as HTMLImageElement
   const fallback = img.nextElementSibling as HTMLElement
   
   if (fallback) {
-    // Mostrar el fallback con las iniciales
     img.style.opacity = '0'
     fallback.style.opacity = '1'
-    
-    // Agregar efecto hover especial para fallbacks
-    const container = img.closest('.group')
-    if (container) {
-      container.classList.add('fallback-active')
-    }
   }
 }
 
-// Función para scroll suave a secciones
+// Funciones para efectos de botón
+const getButtonParticleStyle = (index: number) => {
+  const angle = (index * 60) + Math.random() * 30
+  const delay = index * 0.1
+  
+  return {
+    '--angle': `${angle}deg`,
+    animationDelay: `${delay}s`
+  }
+}
+
+// Funciones de sonido/feedback (opcional)
+const playHoverSound = () => {
+  // Aquí podrías agregar efectos de sonido
+}
+
+const playToolHover = () => {
+  // Efecto específico para herramientas
+}
+
+const playButtonHover = () => {
+  // Efecto para el botón
+}
+
 const scrollToSection = (sectionId: string) => {
   const element = document.getElementById(sectionId)
   if (element) {
@@ -461,7 +449,7 @@ const scrollToSection = (sectionId: string) => {
   }
 }
 
-// Intersection Observer para activar animaciones
+// Intersection Observer
 onMounted(() => {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -488,7 +476,561 @@ onMounted(() => {
 </script>
 
 <style scoped>
-@keyframes fade-in-up {
+/* Animaciones de título */
+.skill-title-container {
+  perspective: 1000px;
+}
+
+.animated-gradient {
+  background: linear-gradient(
+    45deg,
+    var(--color-tech-500),
+    var(--color-electric-500),
+    var(--color-mystic-500),
+    var(--color-energy-500),
+    var(--color-tech-500)
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.title-underline {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--color-electric-500);
+  animation: underlineExpand 1s ease-out 0.5s forwards;
+}
+
+.animated-bar {
+  transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Categorías de habilidades */
+.skills-category {
+  margin-bottom: 4rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  position: relative;
+}
+
+.category-header.centered {
+  justify-content: center;
+}
+
+.category-icon-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  z-index: 2;
+  position: relative;
+}
+
+.category-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-align: center;
+}
+
+.dark .category-title {
+  color: white;
+}
+
+.category-decoration {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-electric-500), transparent);
+  animation: decorationSlide 3s ease-in-out infinite;
+}
+
+.category-decoration {
+  left: 0;
+  width: 200px;
+}
+
+.category-decoration.right {
+  right: 0;
+  width: 200px;
+}
+
+/* Grid uniforme para todas las skills */
+.skills-grid-uniform {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skill-item-uniform {
+  position: relative;
+  height: 120px;
+}
+
+.skill-inner-uniform {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.dark .skill-inner-uniform {
+  background: rgba(55, 65, 81, 0.9);
+  border-color: rgba(75, 85, 99, 0.3);
+}
+
+.skill-item-uniform:hover .skill-inner-uniform {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.skill-logo-wrapper-uniform {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.skill-logo-uniform {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.skill-fallback-uniform {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.frontend-fallback {
+  background: linear-gradient(135deg, var(--color-electric-500), var(--color-tech-500));
+}
+
+.backend-fallback {
+  background: linear-gradient(135deg, var(--color-mystic-500), var(--color-energy-500));
+}
+
+.tools-fallback {
+  background: linear-gradient(135deg, var(--color-energy-500), var(--color-electric-500));
+}
+
+.skill-name-uniform {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4b5563;
+  text-align: center;
+  transition: color 0.3s ease;
+  line-height: 1.2;
+}
+
+.dark .skill-name-uniform {
+  color: #d1d5db;
+}
+
+.skill-item-uniform:hover .skill-name-uniform {
+  color: #1f2937;
+}
+
+.dark .skill-item-uniform:hover .skill-name-uniform {
+  color: white;
+}
+
+.skill-hover-effect-uniform {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-radius: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.skill-item-uniform:hover .skill-hover-effect-uniform {
+  opacity: 0.1;
+}
+
+.frontend-hover {
+  background: linear-gradient(45deg, var(--color-electric-500), var(--color-tech-500));
+}
+
+.backend-hover {
+  background: linear-gradient(45deg, var(--color-mystic-500), var(--color-energy-500));
+}
+
+.tools-hover {
+  background: linear-gradient(45deg, var(--color-energy-500), var(--color-electric-500));
+}
+
+/* Tools section styling */
+.tools-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  border-radius: 2rem;
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .tools-section {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.8), rgba(31, 41, 55, 0.4));
+  border-color: rgba(75, 85, 99, 0.3);
+}
+
+/* Additional Skills Glass Container */
+.additional-skills-section {
+  margin-top: 4rem;
+}
+
+.glass-container {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.1)
+  );
+  backdrop-filter: blur(20px);
+  border-radius: 2rem;
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .glass-container {
+  background: linear-gradient(135deg, 
+    rgba(31, 41, 55, 0.8),
+    rgba(31, 41, 55, 0.4)
+  );
+  border-color: rgba(75, 85, 99, 0.3);
+}
+
+.glass-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.glass-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  position: relative;
+  display: inline-block;
+}
+
+.dark .glass-title {
+  color: white;
+}
+
+.additional-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.skill-category-card {
+  position: relative;
+}
+
+.category-card-inner {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.4s ease;
+  height: 100%;
+}
+
+.dark .category-card-inner {
+  background: rgba(55, 65, 81, 0.6);
+  border-color: rgba(75, 85, 99, 0.4);
+}
+
+.skill-category-card:hover .category-card-inner {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.category-header-mini {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mini-icon-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-electric-500), var(--color-mystic-500));
+  border-radius: 0.75rem;
+}
+
+.mini-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+  z-index: 2;
+}
+
+.category-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.dark .category-name {
+  color: white;
+}
+
+.skills-list {
+  space-y: 0.75rem;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  opacity: 0;
+  animation: skillItemFadeIn 0.6s ease-out forwards;
+}
+
+.skill-bullet {
+  width: 6px;
+  height: 6px;
+  background: var(--color-electric-500);
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.skill-bullet::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: var(--color-electric-500);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: bulletPulse 2s ease-in-out infinite;
+}
+
+.skill-text {
+  color: #4b5563;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.dark .skill-text {
+  color: #d1d5db;
+}
+
+.skill-category-card:hover .skill-text {
+  color: #1f2937;
+}
+
+.dark .skill-category-card:hover .skill-text {
+  color: white;
+}
+
+/* CTA Section */
+.cta-section {
+  text-align: center;
+  margin-top: 4rem;
+  position: relative;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-text {
+  font-size: 1.5rem;
+  color: #4b5563;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.dark .cta-text {
+  color: #d1d5db;
+}
+
+.cta-button-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.cta-button {
+  background: linear-gradient(135deg, var(--color-electric-600), var(--color-mystic-600));
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 3rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 30px rgba(59, 130, 246, 0.3),
+    0 5px 15px rgba(139, 92, 246, 0.2);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 20px 40px rgba(59, 130, 246, 0.4),
+    0 10px 20px rgba(139, 92, 246, 0.3);
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.button-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.cta-button:hover .button-icon {
+  transform: scale(1.2);
+}
+
+.button-shine {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transition: transform 0.6s ease;
+  transform: translateX(-100%) translateY(-100%);
+}
+
+.cta-button:hover .button-shine {
+  transform: translateX(100%) translateY(100%);
+}
+
+.button-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.button-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-electric-400);
+  border-radius: 50%;
+  opacity: 0;
+  animation: buttonParticle 2s ease-out infinite;
+}
+
+/* Animaciones */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes underlineExpand {
+  from { width: 0; }
+  to { width: 60px; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes decorationSlide {
+  0%, 100% { transform: translateX(-50px); opacity: 0; }
+  50% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes skillItemFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bulletPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+@keyframes buttonParticle {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(0) scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-30px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-60px) scale(0);
+  }
+}
+
+/* Animaciones de entrada */
+@keyframes animate-fade-in-up {
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -499,21 +1041,140 @@ onMounted(() => {
   }
 }
 
+@keyframes animate-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes animate-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes animate-skill-float {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes animate-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+@keyframes animate-cta-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Clases de animación */
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
+  animation: animate-fade-in-up 0.8s ease-out forwards;
 }
 
-/* Estilos especiales para elementos con fallback activo */
-.fallback-active:hover .absolute {
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
-  transform: scale(1.05);
+.animate-slide-in-left {
+  animation: animate-slide-in-left 0.8s ease-out forwards;
 }
 
-.fallback-active:hover .absolute.from-mystic-500 {
-  background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+.animate-slide-in-right {
+  animation: animate-slide-in-right 0.8s ease-out forwards;
 }
 
-.fallback-active:hover .absolute.from-energy-500 {
-  background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+.animate-skill-float {
+  animation: animate-skill-float 0.5s ease-out forwards;
+}
+
+.animate-card-rise {
+  animation: animate-card-rise 0.7s ease-out forwards;
+}
+
+.animate-cta-reveal {
+  animation: animate-cta-reveal 1s ease-out forwards;
+}
+
+/* Delays para efectos escalonados */
+.delay-300 { animation-delay: 0.3s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-grid-uniform {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+  
+  .additional-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .category-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .category-decoration {
+    display: none;
+  }
+  
+  .glass-container {
+    padding: 2rem 1rem;
+  }
+  
+  .skill-item-uniform {
+    height: 100px;
+  }
+  
+  .skill-logo-wrapper-uniform {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid-uniform {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+  
+  .skill-item-uniform {
+    height: 90px;
+  }
+  
+  .skill-logo-wrapper-uniform {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .skill-name-uniform {
+    font-size: 0.7rem;
+  }
 }
 </style>

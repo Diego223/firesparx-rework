@@ -173,29 +173,28 @@ const props = withDefaults(defineProps<Props>(), {
 // Estado para el loading de descarga
 const isDownloading = ref(false)
 
-// Traducciones de la sección About con Philosophy mejorada
 const translations = {
   es: {
     title: 'Sobre Mí',
     description: {
-      paragraph1: 'Soy Diego Crespo, un desarrollador Full Stack apasionado con experiencia en la creación de aplicaciones web modernas y escalables. Mi enfoque se centra en escribir código limpio, eficiente y mantenible.',
-      paragraph2: 'Con sólidos conocimientos en tecnologías frontend y backend, disfruto enfrentándome a nuevos desafíos y aprendiendo continuamente. Me especializo en JavaScript, Python y tecnologías de la nube.',
-      paragraph3: 'Cuando no estoy programando, me gusta explorar nuevas tecnologías, contribuir a proyectos de código abierto y compartir conocimientos con la comunidad de desarrolladores.'
+      paragraph1: 'Soy Diego Crespo, ingeniero de software y desarrollador Full Stack enfocado en resolver problemas reales mediante automatización y soluciones eficientes. Mi objetivo es diseñar sistemas sólidos que funcionen y escalen.',
+      paragraph2: 'Tengo experiencia en frontend, backend, devops, desarrollo móvil y web. Me especializo en JavaScript/TypeScript y AWS, aunque también conozco otras tecnologías.',
+      paragraph3: 'Cuando no estoy programando, me gusta aprender cosas nuevas, enseñar y crear proyectos que me reten intelectualmente.'
     },
     stats: {
       experience: '3+',
       experienceLabel: 'Años de Experiencia',
-      projects: '50+',
+      projects: '10+',
       projectsLabel: 'Proyectos Completados'
     },
     skillsTitle: 'Especialidades Técnicas',
     skillsList: [
-      'Desarrollo Full Stack',
-      'Arquitectura de Software',
-      'Bases de Datos',
-      'DevOps & Cloud',
-      'UI/UX Design',
-      'Metodologías Ágiles'
+      'JavaScript / TypeScript',
+      'Frontend & Backend',
+      'DevOps & AWS',
+      'Desarrollo Web y Mobile',
+      'Automatización de Procesos',
+      'Arquitectura de Software'
     ],
     downloadCV: 'Descargar CV',
     downloading: 'Descargando...',
@@ -227,24 +226,24 @@ const translations = {
   en: {
     title: 'About Me',
     description: {
-      paragraph1: 'I\'m Diego Crespo, a passionate Full Stack developer with experience in creating modern and scalable web applications. My focus is on writing clean, efficient, and maintainable code.',
-      paragraph2: 'With solid knowledge in frontend and backend technologies, I enjoy facing new challenges and continuously learning. I specialize in JavaScript, Python, and cloud technologies.',
-      paragraph3: 'When I\'m not coding, I enjoy exploring new technologies, contributing to open source projects, and sharing knowledge with the developer community.'
+      paragraph1: 'I\'m Diego Crespo, a software engineer and Full Stack developer focused on solving real problems through automation and effective solutions. My goal is to design solid systems that scale.',
+      paragraph2: 'I have experience in frontend, backend, devops, mobile and web development. I specialize in JavaScript/TypeScript and AWS, though I’m also familiar with other technologies.',
+      paragraph3: 'When I’m not coding, I enjoy learning, teaching, and building projects that intellectually challenge me.'
     },
     stats: {
       experience: '3+',
       experienceLabel: 'Years of Experience',
-      projects: '50+',
+      projects: '10+',
       projectsLabel: 'Projects Completed'
     },
     skillsTitle: 'Technical Specialties',
     skillsList: [
-      'Full Stack Development',
-      'Software Architecture',
-      'Databases',
-      'DevOps & Cloud',
-      'UI/UX Design',
-      'Agile Methodologies'
+      'JavaScript / TypeScript',
+      'Frontend & Backend',
+      'DevOps & AWS',
+      'Web and Mobile Development',
+      'Process Automation',
+      'Software Architecture'
     ],
     downloadCV: 'Download CV',
     downloading: 'Downloading...',
@@ -274,6 +273,7 @@ const translations = {
     ]
   }
 }
+
 
 // Computed para obtener las traducciones según el idioma
 const t = computed(() => translations[props.lang as keyof typeof translations] || translations.es)

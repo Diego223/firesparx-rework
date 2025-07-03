@@ -305,18 +305,18 @@ const experiencesData = {
       id: 1,
       title: 'Lead Developer',
       company: 'Relational Coordination Analytics (RCA)',
-      location: 'Remoto',
+      location: 'USA',
       duration: 'Mayo 2025 - Presente',
-      period: '8+ meses',
+      period: '2+ meses',
       current: true,
-      description: 'Liderando iniciativas de desarrollo y arquitectura de soluciones escalables para la plataforma de análisis de coordinación relacional.',
+      description: 'Lidero integralmente el desarrollo de software para la plataforma de análisis de coordinación relacional, desde la concepción hasta la implementación y operación.',
       achievements: [
-        'Liderando un equipo de desarrolladores en mejores prácticas y calidad de código',
-        'Arquitectura de soluciones de microservicios para análisis de datos',
-        'Implementación de pipelines CI/CD y prácticas DevOps',
-        'Mentoría a desarrolladores junior y revisiones de código'
+        'Responsable total del ciclo de vida del software, incluyendo planificación, arquitectura, desarrollo front-end y back-end, QA y DevOps.',
+        'Diseño e implementación de soluciones escalables, asegurando la robustez y eficiencia de la plataforma.',
+        'Manejo directo de la comunicación con el cliente, traduciendo requisitos de negocio en soluciones técnicas.',
+        'Definición e implementación de mejores prácticas de código y procesos de desarrollo para el equipo.'
       ],
-      technologies: ['Vue.js', 'Node.js', 'AWS', 'Docker', 'TypeScript', 'PostgreSQL']
+      technologies: ['Vue.js', 'Nest.js', 'AWS', 'Docker', 'TypeScript', 'PostgreSQL', 'DevOps', 'QA', 'Arquitectura de Software']
     },
     {
       id: 2,
@@ -328,10 +328,10 @@ const experiencesData = {
       current: false,
       description: 'Gestión de proyectos orientados al cliente, diseño de arquitectura de sistemas y entrega de soluciones personalizadas usando tecnologías web modernas.',
       achievements: [
-        'Construcción de soluciones AWS (Lambda, EC2, S3, etc) para optimizar el desarrollo de aplicaciones web',
-        'Trabajo en sistemas legacy y nuevos, asegurando calidad a través de mejores prácticas',
-        'Integración de feedback de clientes y mejoras del sistema',
-        'Implementación de arquitecturas escalables basadas en la nube'
+        'Construcción de soluciones AWS (Lambda, EC2, S3, etc) para optimizar el desarrollo de aplicaciones web.',
+        'Trabajo en sistemas legacy y nuevos, asegurando calidad a través de mejores prácticas.',
+        'Integración de feedback de clientes y mejoras del sistema.',
+        'Implementación de arquitecturas escalables basadas en la nube.'
       ],
       technologies: ['Nuxt.js', 'Vue.js', 'Nest.js', 'Prisma ORM', 'Flutter', 'Vuetify', 'AWS']
     },
@@ -343,31 +343,31 @@ const experiencesData = {
       duration: 'Jul 2023 - Oct 2024',
       period: '1 año 4 meses',
       current: false,
-      description: 'Trabajo con diseñadores y clientes para entregar soluciones UI/UX responsivas y alineadas con el negocio, liderando equipos de desarrollo.',
+      description: 'Colaboración con diseñadores y clientes para entregar soluciones UI/UX responsivas y alineadas con el negocio, liderando equipos de desarrollo front-end.',
       achievements: [
-        'Ganador del 1er lugar en competencia de la empresa por aplicación basada en IA',
-        'Creación de sistemas de diseño reutilizables para mejorar la eficiencia del desarrollo',
-        'Liderazgo de equipo en mejores prácticas y desarrollo enfocado en el negocio',
-        'Entrega de soluciones UI/UX responsivas y alineadas con el negocio'
+        'Ganador del 1er lugar en competencia de la empresa por aplicación basada en IA.',
+        'Creación de sistemas de diseño reutilizables para mejorar la eficiencia del desarrollo.',
+        'Liderazgo de equipo en la implementación de mejores prácticas y desarrollo enfocado en el negocio.',
+        'Entrega de soluciones UI/UX altamente responsivas y que impulsaron los objetivos de negocio.'
       ],
       technologies: ['Angular', 'Flutter', 'Ionic', 'HTML', 'CSS', 'JavaScript']
     },
     {
       id: 4,
       title: 'Freelancer Web - Móvil',
-      company: 'PDC Group',
+      company: 'Consultor Independiente', // Cambiado a "Consultor Independiente"
       location: 'Guatemala',
       duration: 'Feb 2023 - Presente',
       period: '2 años 1 mes',
       current: true,
-      description: 'Creación de soluciones web personalizadas y aplicaciones móviles para varios clientes, incluyendo sitios WordPress y sistemas empresariales complejos.',
+      description: 'Creación de soluciones web personalizadas y aplicaciones móviles para diversos clientes, abarcando desde sitios WordPress hasta sistemas empresariales complejos.',
       achievements: [
-        'Creación de landing pages en WordPress y soluciones basadas en código personalizado',
-        'Desarrollo de sistema de rendimiento de ventas para Dorada ICE Cervecería',
-        'Implementación de sistema de rifas basado en puntos para engagement de clientes',
-        'Entrega de diseños personalizados usando frameworks modernos'
+        'Desarrollo de landing pages en WordPress y soluciones web a medida.',
+        'Implementación de un sistema de rendimiento de ventas para Dorada ICE Cervecería.',
+        'Creación de un sistema de rifas basado en puntos para mejorar el engagement de clientes.',
+        'Entrega de diseños personalizados y funcionales utilizando frameworks modernos.'
       ],
-      technologies: ['Angular', 'Spring Boot', 'Tailwind', 'React', 'Flutter', 'WordPress']
+      technologies: ['Angular', 'Spring Boot', 'Tailwind CSS', 'React', 'Flutter', 'WordPress']
     },
     {
       id: 5,
@@ -377,14 +377,14 @@ const experiencesData = {
       duration: 'Jul 2022 - Oct 2022',
       period: '4 meses',
       current: false,
-      description: 'Mantenimiento de código legacy, ejecución de consultas de reportes y gestión de infraestructura de servidores como administración general de TI.',
+      description: 'Responsable del mantenimiento de código legacy, ejecución de consultas para reportes y gestión integral de la infraestructura de servidores y TI.',
       achievements: [
-        'Mantenimiento y mejora de base de código legacy',
-        'Ejecución de consultas complejas de reportes para inteligencia de negocios',
-        'Gestión de infraestructura de servidores y administración de sistemas',
-        'Implementación de optimización de bases de datos y estrategias de respaldo'
+        'Mantenimiento y mejora de la base de código legacy, optimizando su rendimiento.',
+        'Ejecución de consultas complejas para generar reportes de inteligencia de negocios cruciales.',
+        'Gestión proactiva de la infraestructura de servidores y administración de sistemas.',
+        'Implementación de optimización de bases de datos y estrategias de respaldo para asegurar la continuidad operativa.'
       ],
-      technologies: ['React', 'SQL', 'Flask', 'Administración de Servidores']
+      technologies: ['React', 'SQL', 'Flask', 'Administración de Servidores', 'Mantenimiento de Bases de Datos']
     }
   ],
   en: [
@@ -392,18 +392,18 @@ const experiencesData = {
       id: 1,
       title: 'Lead Developer',
       company: 'Relational Coordination Analytics (RCA)',
-      location: 'Remote',
+      location: 'USA',
       duration: 'May 2025 - Present',
-      period: '8+ mos',
+      period: '2+ mos',
       current: true,
-      description: 'Leading development initiatives and architecting scalable solutions for relational coordination analytics platform.',
+      description: 'I comprehensively lead software development for the relational coordination analytics platform, from conception to implementation and operation.',
       achievements: [
-        'Leading a team of developers in best practices and code quality',
-        'Architecting microservices solutions for data analytics',
-        'Implementing CI/CD pipelines and DevOps practices',
-        'Mentoring junior developers and conducting code reviews'
+        'Full responsibility for the software lifecycle, including planning, architecture, front-end and back-end development, QA, and DevOps.',
+        'Designing and implementing scalable solutions, ensuring platform robustness and efficiency.',
+        'Directly managing client communication, translating business requirements into technical solutions.',
+        'Defining and implementing code best practices and development processes for the team.'
       ],
-      technologies: ['Vue.js', 'Node.js', 'AWS', 'Docker', 'TypeScript', 'PostgreSQL']
+      technologies: ['Vue.js', 'NestJs', 'AWS', 'Docker', 'TypeScript', 'PostgreSQL', 'DevOps', 'QA', 'Software Architecture']
     },
     {
       id: 2,
@@ -415,12 +415,12 @@ const experiencesData = {
       current: false,
       description: 'Managed client-facing projects, designing system architecture and delivering tailored solutions using modern web technologies.',
       achievements: [
-        'Built AWS solutions (Lambda, EC2, S3, etc) to streamline web app development',
-        'Worked on legacy and new systems, ensuring quality through best practices',
-        'Delivered client feedback integration and system improvements',
-        'Implemented scalable cloud-based architectures'
+        'Built AWS solutions (Lambda, EC2, S3, etc) to streamline web app development.',
+        'Worked on legacy and new systems, ensuring quality through best practices.',
+        'Integrated client feedback and system improvements.',
+        'Implemented scalable cloud-based architectures.'
       ],
-      technologies: ['Nuxt.js', 'Vue.js', 'Nest.js', 'Prisma ORM', 'Flutter', 'Vuetify', 'AWS']
+      technologies: ['Nuxt.js', 'Vue.js', 'NestJs', 'Prisma ORM', 'Flutter', 'Vuetify', 'AWS']
     },
     {
       id: 3,
@@ -430,31 +430,31 @@ const experiencesData = {
       duration: 'Jul 2023 - Oct 2024',
       period: '1 yr 4 mos',
       current: false,
-      description: 'Worked with designers and clients to deliver responsive, business-aligned UI/UX solutions while leading development teams.',
+      description: 'Collaborated with designers and clients to deliver responsive, business-aligned UI/UX solutions while leading front-end development teams.',
       achievements: [
-        'Won 1st prize in company competition for AI-based application',
-        'Created reusable design systems to improve development efficiency',
-        'Led a team in best practices and business-focused development',
-        'Delivered responsive, business-aligned UI/UX solutions'
+        'Won 1st prize in company competition for AI-based application.',
+        'Created reusable design systems to improve development efficiency.',
+        'Led a team in implementing best practices and business-focused development.',
+        'Delivered highly responsive UI/UX solutions that drove business objectives.'
       ],
       technologies: ['Angular', 'Flutter', 'Ionic', 'HTML', 'CSS', 'JavaScript']
     },
     {
       id: 4,
       title: 'Web - Mobile Freelancer',
-      company: 'PDC Group',
+      company: 'Independent Consultant', // Changed to "Independent Consultant"
       location: 'Guatemala',
       duration: 'Feb 2023 - Present',
       period: '2 yr 1 mos',
       current: true,
-      description: 'Created custom web solutions and mobile applications for various clients, including WordPress sites and complex business systems.',
+      description: 'Created custom web solutions and mobile applications for various clients, ranging from WordPress sites to complex enterprise systems.',
       achievements: [
-        'Created WordPress landing pages and custom code-based solutions',
-        'Developed sales performance system for Dorada ICE Cervecería',
-        'Implemented raffles system based on points for client engagement',
-        'Delivered custom designs using modern frameworks'
+        'Developed WordPress landing pages and custom web solutions.',
+        'Implemented a sales performance system for Dorada ICE Cervecería.',
+        'Created a point-based raffle system to enhance client engagement.',
+        'Delivered custom and functional designs using modern frameworks.'
       ],
-      technologies: ['Angular', 'Spring Boot', 'Tailwind', 'React', 'Flutter', 'WordPress']
+      technologies: ['Angular', 'Spring Boot', 'Tailwind CSS', 'React', 'Flutter', 'WordPress']
     },
     {
       id: 5,
@@ -464,14 +464,14 @@ const experiencesData = {
       duration: 'Jul 2022 - Oct 2022',
       period: '4 mos',
       current: false,
-      description: 'Maintained legacy code, executed reporting queries, and managed server infrastructure as general IT management.',
+      description: 'Responsible for maintaining legacy code, executing reporting queries, and comprehensive management of server infrastructure and IT operations.',
       achievements: [
-        'Maintained and improved legacy codebase',
-        'Executed complex reporting queries for business intelligence',
-        'Managed server infrastructure and system administration',
-        'Implemented database optimization and backup strategies'
+        'Maintained and improved legacy codebase, optimizing its performance.',
+        'Executed complex queries to generate crucial business intelligence reports.',
+        'Proactively managed server infrastructure and system administration.',
+        'Implemented database optimization and backup strategies to ensure operational continuity.'
       ],
-      technologies: ['React', 'SQL', 'Flask', 'Server Management']
+      technologies: ['React', 'SQL', 'Flask', 'Server Management', 'Database Maintenance']
     }
   ]
 }
@@ -527,7 +527,7 @@ const translations = {
       ethereum: 'Ethereum and Solidity: The Complete Developer\'s Guide',
       aws: 'AWS Cloud Architect Certification',
       completed: 'Completed',
-      inProgress: 'In progress'
+      inProgress: 'In Progress'
     },
     cta: {
       text: 'Interested in working with me?',

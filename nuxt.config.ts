@@ -10,7 +10,13 @@ export default defineNuxtConfig({
     '@nuxt/fonts', // Nuxt Font Module
     '@nuxtjs/color-mode' // Módulo para manejo de temas
   ],
-  css: ['~/public/assets/css/main.css'],
+  css: [
+    '~/public/assets/css/main.css',
+    'leaflet/dist/leaflet.css',
+  ],
+  build: {
+    transpile: ['@vue-leaflet/vue-leaflet']
+  },
   ui: {
     fonts: true,
     theme:{
@@ -31,7 +37,7 @@ export default defineNuxtConfig({
       emailjsServiceId: process.env.NUXT_EMAILJS_SERVICE_ID,
       emailjsTemplateId: process.env.NUXT_EMAILJS_TEMPLATE_ID,
       emailjsPublicKey: process.env.NUXT_EMAILJS_PUBLIC_KEY,
-      contactEmail: process.env.NUXT_CONTACT_EMAIL || 'diegocrespo34@gmail.com'
+      contactEmail: process.env.NUXT_CONTACT_EMAIL,
     }
   }
 })
